@@ -56,7 +56,7 @@ async function fetchDailyJSON(date) {
   return new Promise((resolve, reject) => {
     // uni-app 跨平台请求
     uni.request({
-      url: `/static/daily/${date}.json`,
+      url: `/kaogong-daily/static/daily/${date}.json`,
       method: 'GET',
       timeout: 5000,
       success: (res) => {
