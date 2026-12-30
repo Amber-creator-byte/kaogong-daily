@@ -3,6 +3,9 @@ name: 🚀 Deploy to GitHub Pages
 on:
   push:
     branches: [master]
+  workflow_run:
+    workflows: ["🤖 考公每日学 · 自动生成"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -25,18 +28,23 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
-        with: { node-version: '20', cache: 'npm' }
+        with:
+          node-version: '20'
+          cache: 'npm'
 
       - run: npm ci
 
       - run: npx uni build -p h5
 
-      - run: mkdir -p dist/build/h5/static/daily && cp src/static/daily/*.json dist/build/h5/static/daily/ 2>/dev/null; true
+      - run: |
+          mkdir -p dist/build/h5/static/daily
+          cp src/static/daily/*.json dist/build/h5/static/daily/ 2>/dev/null || true
 
       - uses: actions/configure-pages@v4
 
       - uses: actions/upload-pages-artifact@v3
-        with: { path: dist/build/h5 }
+        with:
+          path: dist/build/h5
 
       - uses: actions/deploy-pages@v4
         id: deployment
