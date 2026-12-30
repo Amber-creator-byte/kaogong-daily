@@ -23,7 +23,7 @@ function tryJSON(url) {
 }
 
 async function loadDailyPkg(date) {
-  const json = await tryJSON('/static/daily/' + date + '.json')
+    const json = await tryJSON('/kaogong-daily/static/daily/' + date + '.json')
   if (json?.politicalTheories) return json
   return buildMockPkg(date)
 }
